@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -142,7 +143,9 @@ if page == "Dashboard":
 
     c3.metric(
         "Quality Score",
-        f"{quality['quality_score']}%"
+        f"{score}%",
+        f"{grade_icon} {grade}",
+        delta_color="off"
     )
 
     c4.metric(
@@ -386,6 +389,13 @@ elif page == "Download Report":
         data=csv,
         file_name="DataPulse_Report.csv",
         mime="text/csv"
+    )
+
+    st.download_button(
+        "Download Quality Report",
+        json.dumps(quality, indent=2, default=str),
+        "quality_report.json",
+        "application/json"
     )
 
     st.success("Report ready to download")
